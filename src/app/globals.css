@@ -1,0 +1,215 @@
+@import "tailwindcss";
+
+/*
+ * CONKRET site style, built from orlen.pl.design.md. The .ns class sits on <body>.
+ *
+ * Reusable classes sit in the components layer so Tailwind utilities can still
+ * override them; the layer order is restated here so it holds whichever file loads first.
+ */
+
+
+.ns {
+  --ns-primary: #d81e04;
+  --ns-primary-hover: #af1803;
+  --ns-bg: #fdfdfd;
+  --ns-ink: #000000;
+  --ns-muted: #4d4d4d;
+  --ns-surface: #eeeeee;
+  --ns-outline: #dadada;
+  --ns-card-border: #cccccc;
+
+  background: var(--ns-bg);
+  color: var(--ns-ink);
+  font-family: var(--font-inter), Inter, sans-serif;
+  /* Body text: 16px on a phone, 17px from 1024px up (design file says 18px; set to 17px on request). */
+  font-size: 16px;
+  line-height: 1.56;
+  letter-spacing: 0.01em;
+}
+@media (min-width: 1024px) {
+  .ns {
+    font-size: 17px;
+  }
+}
+
+/* The site-wide stylesheet puts Open Sans on headings; this page uses one face. */
+.ns h1,
+.ns h2,
+.ns h3,
+.ns h4 {
+  font-family: inherit;
+}
+
+@layer components {
+  /* Content held to 1312px, 24px side margins on a phone, 60px on desktop. */
+  .ns-container {
+    width: 100%;
+    max-width: 1432px;
+    margin-inline: auto;
+    padding-inline: 24px;
+  }
+  @media (min-width: 1024px) {
+    .ns-container {
+      padding-inline: 60px;
+    }
+  }
+
+  /* Type scale. Phone and 1440px values are measured; sizes in between run linearly. */
+  .ns-display {
+    font-size: clamp(37px, 19.5px + 4.48vw, 84px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: 0;
+  }
+  .ns-h2 {
+    font-size: clamp(28px, 20.2px + 2vw, 49px);
+    font-weight: 800;
+    line-height: 1.22;
+    letter-spacing: 0;
+  }
+  .ns-h3 {
+    font-size: clamp(24px, 19.2px + 1.24vw, 37px);
+    font-weight: 700;
+    line-height: 1.19;
+    letter-spacing: 0.009em;
+  }
+  .ns-title {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: 0.009em;
+  }
+  .ns-body-lg {
+    font-size: clamp(18px, 15px + 0.76vw, 26px);
+    font-weight: 400;
+    line-height: 1.43;
+    letter-spacing: 0.01em;
+  }
+  .ns-body-sm {
+    font-size: 16px;
+    line-height: 1.6;
+    letter-spacing: 0.01em;
+  }
+  .ns-label-sm {
+    font-size: 14px;
+    line-height: 1.6;
+    letter-spacing: 0.01em;
+  }
+  /* Semibold label at body size (17px; the design file's 18px was brought down to match). */
+  .ns-label-md {
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  /* Vertical rhythm: 40px on a phone, 80px on desktop. */
+  .ns-section {
+    padding-block: 40px;
+  }
+  @media (min-width: 1024px) {
+    .ns-section {
+      padding-block: 80px;
+    }
+  }
+
+  /* Buttons: square, flat, 48px tall on a phone and 52px on desktop. */
+  .ns-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 48px;
+    padding: 12px 24px;
+    border-radius: 0;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    transition: background-color 150ms ease;
+  }
+  @media (min-width: 1024px) {
+    .ns-btn {
+      height: 52px;
+      font-size: 17px;
+    }
+  }
+  .ns-btn-primary {
+    background: var(--ns-primary);
+    color: #ffffff;
+  }
+  .ns-btn-primary:hover,
+  .ns-btn-primary:active {
+    background: var(--ns-primary-hover);
+  }
+  .ns-btn-secondary {
+    background: transparent;
+    color: var(--ns-primary);
+    border: 1px solid var(--ns-primary);
+    padding: 11px 23px;
+  }
+  .ns-btn-secondary:hover,
+  .ns-btn-secondary:active {
+    background: rgba(0, 0, 0, 0.05);
+  }
+
+  /* Text link with an arrow, in the accent colour. */
+  .ns-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--ns-primary);
+    font-weight: 600;
+  }
+  .ns-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .ns-card {
+    border: 1px solid var(--ns-card-border);
+    border-radius: 0;
+    background: transparent;
+  }
+
+  /* Endless strip of tiles. The set is repeated in three groups placed side by side, and each
+     group slides left by its own width, then starts over: the next group has moved into exactly
+     the place the first one started from, so the loop is seamless. Animating each group on its
+     own keeps every moving layer ~3300px wide; one 9000px layer was too big for some browsers
+     to draw, which left blank tiles. The start padding lines the first tile up with the content
+     edge, and tiles slide out through that padding to the window edge. */
+  .ns-marquee {
+    display: flex;
+    overflow: hidden;
+    padding-inline-start: 24px;
+  }
+  @media (min-width: 1024px) {
+    .ns-marquee {
+      padding-inline-start: max(60px, calc((100% - 1312px) / 2));
+    }
+  }
+  .ns-marquee-group {
+    display: flex;
+    flex-shrink: 0;
+    animation: ns-marquee 65s linear infinite; /* ~50px/s */
+  }
+  .ns-marquee:hover .ns-marquee-group {
+    animation-play-state: paused;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ns-marquee {
+      overflow-x: auto;
+    }
+    .ns-marquee-group {
+      animation: none;
+    }
+  }
+}
+
+@keyframes ns-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
