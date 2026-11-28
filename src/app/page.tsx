@@ -94,11 +94,11 @@ export default function Home() {
         {/* 2. Offer — feature grid */}
         <section className="ns-section">
           <div className="ns-container">
-            <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6 mb-10">
+            <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-10 mb-10">
               <div className="max-w-[760px]">
                 {/* Pull up by the half-leading so the cap line meets the top of the button */}
                 <h2 className="ns-h2 lg:-mt-[0.11em]">Nasza oferta</h2>
-                <p className="mt-4 text-[var(--ns-muted)]">
+                <p className="mt-6 text-[var(--ns-muted)]">
                   Paliwa i usługi dla firm, gospodarstw rolnych, instytucji i klientów indywidualnych.
                 </p>
               </div>
@@ -140,7 +140,8 @@ export default function Home() {
                   // Served as-is (1536px): the optimised 640px/q75 copy had to be
                   // stretched to fill the 4:3 crop and looked soft.
                   unoptimized
-                  className="object-cover"
+                  // The tanker sits at the photo's left edge; crop from the right so it stays whole.
+                  className="object-cover object-left"
                 />
               </div>
               <div>
@@ -149,13 +150,13 @@ export default function Home() {
                 <p className="mt-6 text-[var(--ns-muted)]">
                   Łączymy doświadczenie, niezawodność i najwyższe standardy jakości. Z nami masz paliwo do rozwoju.
                 </p>
-                <Link href="/o-firmie" className="ns-btn ns-btn-secondary mt-8 lg:mt-10">
+                <Link href="/o-firmie" className="ns-btn ns-btn-secondary mt-10">
                   Poznaj naszą firmę
                 </Link>
               </div>
             </div>
 
-            <div className="grid gap-10 lg:grid-cols-3 lg:gap-6 mt-10 lg:mt-20">
+            <div className="ns-block grid gap-10 lg:grid-cols-3 lg:gap-6">
               {pillars.map(({ Icon, title, desc }) => (
                 <div key={title} className="border-t border-[var(--ns-card-border)] pt-6">
                   <Icon size={32} strokeWidth={1.5} className="text-[var(--ns-primary)]" aria-hidden="true" />
@@ -173,9 +174,9 @@ export default function Home() {
         {/* 5. Industries — endless strip */}
         <section className="ns-section pt-0 lg:pt-0">
           <div className="ns-container">
-            <div className="border-t border-[var(--ns-outline)] pt-10 lg:pt-20">
+            <div className="ns-divider">
               <h2 className="ns-h2">Zaufały nam różne branże</h2>
-              <p className="mt-4 mb-10 text-[var(--ns-muted)]">
+              <p className="mt-6 mb-10 text-[var(--ns-muted)]">
                 Dostarczamy paliwo stacjom, firmom, instytucjom, gospodarstwom i klientom indywidualnym.
               </p>
             </div>
@@ -184,9 +185,8 @@ export default function Home() {
           <IndustriesStrip />
         </section>
 
-        {/* 6. Coverage and solutions: heading and intro, solutions 2 × 2, then regions beside the map.
-            Extra vertical room on purpose: 180px on desktop, 90px on a phone. */}
-        <section className="py-[90px] lg:py-[180px] bg-[var(--ns-surface)]">
+        {/* 6. Coverage and solutions: heading and intro, solutions 2 × 2, then regions beside the map */}
+        <section className="ns-section bg-[var(--ns-surface)]">
           <div className="ns-container">
             <h2 className="ns-h2">Jesteśmy tam, gdzie nas potrzebujesz</h2>
             <p className="mt-6 text-[var(--ns-muted)]">
@@ -202,10 +202,10 @@ export default function Home() {
               ))}
             </ul>
 
-            <div className="mt-16 lg:mt-[120px] grid gap-10 lg:grid-cols-2 lg:gap-20 items-start">
+            <div className="ns-block grid gap-10 lg:grid-cols-2 lg:gap-20 items-start">
               <div>
                 {/* Pull up by the half-leading so the cap line meets the top of the map */}
-                <h3 className="ns-h3 mb-8 lg:-mt-[0.1em]">Województwa, do których dostarczamy</h3>
+                <h3 className="ns-h3 mb-6 lg:-mt-[0.1em]">Województwa, do których dostarczamy</h3>
                 <CoverageRegions />
                 <Link href="/paliwa/proces-logistyczny" className="ns-btn ns-btn-secondary mt-10">
                   Jak realizujemy dostawy
@@ -234,7 +234,7 @@ export default function Home() {
               <p className="mt-6 text-[var(--ns-muted)]">
                 Jeśli chcesz z nami pracować, sprawdź dostępne oferty. Być może szukamy właśnie Ciebie.
               </p>
-              <ul className="mt-8">
+              <ul className="mt-10">
                 {positions.map((p) => (
                   <li key={p} className="flex items-center gap-4 border-t border-[var(--ns-outline)] py-4">
                     <Check size={22} strokeWidth={2} className="text-[var(--ns-primary)] flex-shrink-0" aria-hidden="true" />
@@ -242,7 +242,7 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
-              <Link href="/kariera" className="ns-btn ns-btn-primary mt-6">
+              <Link href="/kariera" className="ns-btn ns-btn-primary mt-10">
                 Zobacz oferty pracy
               </Link>
             </div>

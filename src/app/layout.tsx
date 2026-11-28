@@ -6,7 +6,8 @@ import "./globals.css";
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin", "latin-ext"],
-  weight: ["400", "500", "600", "700", "800"],
+  // Inter is a variable font: one file covers every weight used (400–800). Listing weights
+  // separately broke the dev server's font loading.
 });
 
 export const metadata: Metadata = {

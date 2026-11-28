@@ -9,9 +9,7 @@ export default function ContactCta({ divider = true }: { divider?: boolean }) {
     <section className={divider ? "ns-section pt-0 lg:pt-0" : "ns-section"}>
       <div className="ns-container">
         <div
-          className={`flex flex-col lg:flex-row lg:items-start lg:justify-between gap-8 ${
-            divider ? "border-t border-[var(--ns-outline)] pt-10 lg:pt-20" : ""
-          }`}
+          className={`flex flex-col lg:flex-row lg:items-start lg:justify-between gap-10 ${divider ? "ns-divider" : ""}`}
         >
           <div className="max-w-[760px]">
             {/* Pull up by the half-leading so the cap line meets the top of the buttons */}

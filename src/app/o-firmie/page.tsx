@@ -115,7 +115,7 @@ export default function OFirmie() {
               </div>
             </div>
 
-            <div className="grid gap-10 lg:grid-cols-2 lg:gap-20 mt-10 lg:mt-20">
+            <div className="ns-block grid gap-10 lg:grid-cols-2 lg:gap-20">
               {approach.map(({ Icon, title, text }) => (
                 <div key={title} className="border-t border-[var(--ns-card-border)] pt-6">
                   <Icon size={32} strokeWidth={1.5} className="text-[var(--ns-primary)]" aria-hidden="true" />
@@ -159,7 +159,7 @@ export default function OFirmie() {
               <h3 className="ns-title">
                 Autoryzowany Dystrybutor ORLEN&nbsp;S.A.
               </h3>
-              <p className="mt-4 text-[var(--ns-muted)]">
+              <p className="mt-6 text-[var(--ns-muted)]">
                 Jako pierwsi w regionie uzyskaliśmy status Autoryzowanego Dystrybutora ORLEN S.A. w zakresie
                 dystrybucji oleju opałowego Ekoterm, co potwierdza nasze kompetencje i wiarygodność.
               </p>
@@ -211,7 +211,7 @@ export default function OFirmie() {
                 wszystkim partnera, który rozumie potrzeby Twojego biznesu i każdego dnia zapewnia bezpieczeństwo
                 oraz pewność współpracy.
               </p>
-              <Link href="/kontakt" className="ns-btn ns-btn-primary mt-8 lg:mt-10">
+              <Link href="/kontakt" className="ns-btn ns-btn-primary mt-10">
                 Zapytaj o ofertę
               </Link>
             </div>

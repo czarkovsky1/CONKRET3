@@ -6,10 +6,10 @@ const stats = [
   { value: 23, suffix: " tys.", label: "dostaw rocznie" },
 ];
 
-/** "CONKRET w liczbach": numbers count up from zero when they scroll into view. Extra vertical room on purpose. */
+/** "CONKRET w liczbach": numbers count up from zero when they scroll into view. */
 export default function Stats() {
   return (
-    <section className="py-20 lg:py-40">
+    <section className="ns-section">
       <div className="ns-container">
         <h2 className="ns-h2 mb-10">
           <span className="text-[var(--ns-primary)]">CONKRET</span> w liczbach

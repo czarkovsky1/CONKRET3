@@ -32,6 +32,18 @@
   }
 }
 
+/* Spacing scale, used everywhere on the site:
+   --ns-space-section  between sections, and between big blocks inside a section
+   heading → its text: 24px (mt-6); text → content, list or button: 40px (mt-10). */
+.ns {
+  --ns-space-section: 64px;
+}
+@media (min-width: 1024px) {
+  .ns {
+    --ns-space-section: 120px;
+  }
+}
+
 /* The site-wide stylesheet puts Open Sans on headings; this page uses one face. */
 .ns h1,
 .ns h2,
@@ -102,14 +114,19 @@
     line-height: 1;
   }
 
-  /* Vertical rhythm: 40px on a phone, 80px on desktop. */
+  /* Section padding, from the spacing scale. */
   .ns-section {
-    padding-block: 40px;
+    padding-block: var(--ns-space-section);
   }
-  @media (min-width: 1024px) {
-    .ns-section {
-      padding-block: 80px;
-    }
+  /* A section that starts with a line instead of a background change: the line is the
+     boundary, with a full section space on each side of it. */
+  .ns-divider {
+    border-top: 1px solid var(--ns-outline);
+    padding-top: var(--ns-space-section);
+  }
+  /* A second big block inside a section (e.g. photo + text, then the pillars below). */
+  .ns-block {
+    margin-top: var(--ns-space-section);
   }
 
   /* Buttons: square, flat, 48px tall on a phone and 52px on desktop. */
