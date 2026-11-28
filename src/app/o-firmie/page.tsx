@@ -64,7 +64,7 @@ export default function OFirmie() {
       <Header />
       <main>
         {/* 1. Hero — shorter than the home page's, same photo treatment */}
-        <section className="relative flex items-end overflow-hidden bg-black h-[60svh] min-h-[440px] max-h-[620px]">
+        <section className="relative flex items-end overflow-hidden bg-[var(--ns-ink)] h-[60svh] min-h-[440px] max-h-[620px]">
           <Image
             src="/o-firmie/hero-zima.jpg"
             alt="Autocysterna CONKRET na zimowej drodze"
@@ -73,11 +73,7 @@ export default function OFirmie() {
             unoptimized
             className="object-cover object-[75%_center] lg:object-[center_65%]"
           />
-          {/* Shade rising from the bottom edge, tilted slightly (15°), as on the home page */}
-          <div
-            className="absolute inset-0 bg-[linear-gradient(15deg,rgba(0,0,0,0.8)_0%,rgba(0,0,0,0.55)_35%,rgba(0,0,0,0.15)_60%,rgba(0,0,0,0)_75%)]"
-            aria-hidden="true"
-          />
+          <div className="absolute inset-0 ns-hero-shade" aria-hidden="true" />
           <div className="ns-container relative pb-12 lg:pb-20 text-white">
             <h1 className="ns-display max-w-[900px]">Od 35 lat napędzamy Twój biznes</h1>
             <p className="mt-5 lg:mt-6 max-w-[640px]">Budujemy relacje oparte na zaufaniu i terminowości.</p>
@@ -135,12 +131,14 @@ export default function OFirmie() {
         {/* 4. Suppliers and the ORLEN distributor status */}
         <section className="ns-section">
           <div className="ns-container grid gap-10 lg:grid-cols-2 lg:gap-20">
-            <div>
+            {/* Both columns end with a logo row pushed to the bottom (mt-auto), so on desktop
+                all four logos share one bottom edge. */}
+            <div className="flex flex-col">
               <h2 className="ns-h2">Współpracujemy z czołowymi koncernami paliwowymi</h2>
               <p className="mt-6 text-[var(--ns-muted)]">
                 Oferujemy produkty pochodzące wyłącznie ze sprawdzonych źródeł.
               </p>
-              <ul className="mt-10 flex items-center gap-10 lg:gap-14">
+              <ul className="mt-auto pt-10 flex items-end gap-10 lg:gap-14">
                 {suppliers.map((s) => (
                   <li key={s.name}>
                     <Image src={s.src} alt={s.name} width={s.w} height={s.h} unoptimized className={`${s.box} w-auto`} />
@@ -149,7 +147,7 @@ export default function OFirmie() {
               </ul>
             </div>
 
-            <div className="relative lg:border-l lg:border-[var(--ns-outline)] lg:pl-20 border-t border-[var(--ns-outline)] pt-12 lg:border-t-0 lg:pt-0">
+            <div className="relative flex flex-col lg:border-l lg:border-[var(--ns-outline)] lg:pl-20 border-t border-[var(--ns-outline)] pt-12 lg:border-t-0 lg:pt-0">
               {/* Shield sits on the divider: centred on the top line on a phone, on the middle of the
                   vertical line on desktop. Its background cuts a gap in the line around it. */}
               <span className="absolute left-1/2 top-0 lg:left-0 lg:top-1/2 -translate-x-1/2 -translate-y-1/2 bg-[var(--ns-bg)] p-3">
@@ -163,14 +161,16 @@ export default function OFirmie() {
                 Jako pierwsi w regionie uzyskaliśmy status Autoryzowanego Dystrybutora ORLEN S.A. w zakresie
                 dystrybucji oleju opałowego Ekoterm, co potwierdza nasze kompetencje i wiarygodność.
               </p>
-              <Image
-                src="/logos/ekoterm.png"
-                alt="Ekoterm"
-                width={668}
-                height={201}
-                unoptimized
-                className="mt-10 h-14 lg:h-16 w-auto"
-              />
+              <div className="mt-auto pt-10">
+                <Image
+                  src="/logos/ekoterm.png"
+                  alt="Ekoterm"
+                  width={668}
+                  height={201}
+                  unoptimized
+                  className="h-14 lg:h-16 w-auto"
+                />
+              </div>
             </div>
           </div>
         </section>

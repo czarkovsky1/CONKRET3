@@ -12,7 +12,8 @@
   --ns-primary: #d81e04;
   --ns-primary-hover: #af1803;
   --ns-bg: #fdfdfd;
-  --ns-ink: #000000;
+  /* Near-black with a faint graphite cast; the site uses no pure #000. */
+  --ns-ink: #121316;
   --ns-muted: #4d4d4d;
   --ns-surface: #eeeeee;
   --ns-outline: #dadada;
@@ -162,7 +163,54 @@
   }
   .ns-btn-secondary:hover,
   .ns-btn-secondary:active {
-    background: rgba(0, 0, 0, 0.05);
+    background: color-mix(in srgb, var(--ns-ink) 5%, transparent);
+  }
+
+  /* Form fields: square, 1px outline, as tall as the buttons. 16px text or larger, so
+     iPhones do not zoom in on focus. */
+  .ns-field-label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .ns-input {
+    display: block;
+    width: 100%;
+    height: 48px;
+    padding: 0 16px;
+    border: 1px solid var(--ns-card-border);
+    border-radius: 0;
+    background: var(--ns-bg);
+    color: var(--ns-ink);
+    font-size: 16px;
+  }
+  @media (min-width: 1024px) {
+    .ns-input {
+      height: 52px;
+      font-size: 17px;
+    }
+  }
+  textarea.ns-input {
+    height: auto;
+    padding-block: 12px;
+    resize: vertical;
+  }
+  .ns-input:focus {
+    border-color: var(--ns-primary);
+    outline: 1px solid var(--ns-primary);
+  }
+
+  /* Hero photo shade: rises from the bottom edge, tilted 15° so it is deepest behind the
+     text on the left but still reaches the bottom-right corner; the top stays bright. */
+  .ns-hero-shade {
+    background: linear-gradient(
+      15deg,
+      color-mix(in srgb, var(--ns-ink) 80%, transparent) 0%,
+      color-mix(in srgb, var(--ns-ink) 55%, transparent) 35%,
+      color-mix(in srgb, var(--ns-ink) 15%, transparent) 60%,
+      transparent 75%
+    );
   }
 
   /* Text link with an arrow, in the accent colour. */

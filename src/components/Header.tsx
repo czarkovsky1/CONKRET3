@@ -35,8 +35,8 @@ export default function Header() {
           <Image src="/logo.svg" alt="CONKRET" width={288} height={52} priority className="h-8 lg:h-10 w-auto" />
         </Link>
 
-        {/* Menu one weight step above body text: 500 */}
-        <nav className="hidden lg:flex items-center gap-10 text-[17px] font-medium" aria-label="Główna nawigacja">
+        {/* Menu two weight steps above body text: 600 */}
+        <nav className="hidden lg:flex items-center gap-10 text-[17px] font-semibold" aria-label="Główna nawigacja">
           <Link
             href={links[0].href}
             aria-current={isActive(links[0].href) ? "page" : undefined}
@@ -106,7 +106,7 @@ export default function Header() {
 
       {menuOpen && (
         <div className="lg:hidden border-t border-[var(--ns-outline)] bg-[var(--ns-bg)]">
-          <nav className="ns-container py-4 flex flex-col font-medium" aria-label="Menu mobilne">
+          <nav className="ns-container py-4 flex flex-col font-semibold" aria-label="Menu mobilne">
             <Link
               href={links[0].href}
               aria-current={isActive(links[0].href) ? "page" : undefined}

@@ -62,7 +62,7 @@ export default function Home() {
       <Header />
       <main>
         {/* 1. Hero — full-bleed photo */}
-        <section className="relative flex items-end overflow-hidden bg-black h-[calc(100svh-64px)] lg:h-[calc(100svh-80px)] min-h-[520px] max-h-[820px]">
+        <section className="relative flex items-end overflow-hidden bg-[var(--ns-ink)] h-[calc(100svh-64px)] lg:h-[calc(100svh-80px)] min-h-[520px] max-h-[820px]">
           <Image
             src="/hero.jpg"
             alt="Autocysterna CONKRET na zimowej drodze w słoneczny dzień"
@@ -74,12 +74,7 @@ export default function Home() {
             // The tanker sits right of centre; on narrow screens keep it in frame.
             className="object-cover object-[72%_center] lg:object-center"
           />
-          {/* Shade rising from the bottom edge, tilted slightly (15°) so it is deepest behind the
-              text on the left but still reaches the bottom-right corner; the top stays bright. */}
-          <div
-            className="absolute inset-0 bg-[linear-gradient(15deg,rgba(0,0,0,0.8)_0%,rgba(0,0,0,0.55)_35%,rgba(0,0,0,0.15)_60%,rgba(0,0,0,0)_75%)]"
-            aria-hidden="true"
-          />
+          <div className="absolute inset-0 ns-hero-shade" aria-hidden="true" />
           <div className="ns-container relative pb-12 lg:pb-20 text-white">
             <h1 className="ns-display max-w-[880px]">Paliwo do Twojego sukcesu</h1>
             <p className="mt-5 lg:mt-6 max-w-[640px]">
