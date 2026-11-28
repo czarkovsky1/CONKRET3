@@ -27,9 +27,10 @@ const approach = [
 ];
 
 const suppliers = [
-  { name: "ORLEN", src: "/logos/orlen.png", w: 231, h: 209 },
-  { name: "Aramco Fuels", src: "/logos/aramco.png", w: 365, h: 118 },
-  { name: "BP", src: "/logos/bp.png", w: 256, h: 332 },
+  // Heights tuned per logo so they read optically equal (compact emblems vs. a wide wordmark).
+  { name: "ORLEN", src: "/logos/orlen.png", w: 231, h: 209, box: "h-16 lg:h-20" },
+  { name: "Aramco Fuels", src: "/logos/aramco.png", w: 365, h: 118, box: "h-10 lg:h-12" },
+  { name: "BP", src: "/logos/bp.png", w: 256, h: 332, box: "h-16 lg:h-20" },
 ];
 
 const values = [
@@ -139,39 +140,37 @@ export default function OFirmie() {
               <p className="mt-6 text-[var(--ns-muted)]">
                 Oferujemy produkty pochodzące wyłącznie ze sprawdzonych źródeł.
               </p>
-              <ul className="mt-10 grid grid-cols-3 gap-4 lg:gap-6">
+              <ul className="mt-10 flex items-center gap-10 lg:gap-14">
                 {suppliers.map((s) => (
-                  <li key={s.name} className="ns-card h-28 lg:h-32 flex items-center justify-center p-5">
-                    <Image
-                      src={s.src}
-                      alt={s.name}
-                      width={s.w}
-                      height={s.h}
-                      unoptimized
-                      className="max-h-full w-auto object-contain"
-                    />
+                  <li key={s.name}>
+                    <Image src={s.src} alt={s.name} width={s.w} height={s.h} unoptimized className={`${s.box} w-auto`} />
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="lg:border-l lg:border-[var(--ns-outline)] lg:pl-20 border-t border-[var(--ns-outline)] pt-10 lg:border-t-0 lg:pt-0">
-              <ShieldCheck size={40} strokeWidth={1.5} className="text-[var(--ns-primary)]" aria-hidden="true" />
-              <h3 className="ns-h3 mt-6">Autoryzowany Dystrybutor ORLEN&nbsp;S.A.</h3>
-              <p className="mt-6 text-[var(--ns-muted)]">
+            <div className="relative lg:border-l lg:border-[var(--ns-outline)] lg:pl-20 border-t border-[var(--ns-outline)] pt-12 lg:border-t-0 lg:pt-0">
+              {/* Shield sits on the divider: centred on the top line on a phone, on the middle of the
+                  vertical line on desktop. Its background cuts a gap in the line around it. */}
+              <span className="absolute left-1/2 top-0 lg:left-0 lg:top-1/2 -translate-x-1/2 -translate-y-1/2 bg-[var(--ns-bg)] p-3">
+                <ShieldCheck size={32} strokeWidth={1.5} className="text-[var(--ns-primary)]" aria-hidden="true" />
+              </span>
+              {/* Same title style as "Logistyka na poziomie koncernów" */}
+              <h3 className="ns-title">
+                Autoryzowany Dystrybutor ORLEN&nbsp;S.A.
+              </h3>
+              <p className="mt-4 text-[var(--ns-muted)]">
                 Jako pierwsi w regionie uzyskaliśmy status Autoryzowanego Dystrybutora ORLEN S.A. w zakresie
                 dystrybucji oleju opałowego Ekoterm, co potwierdza nasze kompetencje i wiarygodność.
               </p>
-              <div className="ns-card mt-10 inline-flex h-28 lg:h-32 items-center px-8">
-                <Image
-                  src="/logos/ekoterm.png"
-                  alt="Ekoterm"
-                  width={668}
-                  height={201}
-                  unoptimized
-                  className="h-14 lg:h-16 w-auto"
-                />
-              </div>
+              <Image
+                src="/logos/ekoterm.png"
+                alt="Ekoterm"
+                width={668}
+                height={201}
+                unoptimized
+                className="mt-10 h-14 lg:h-16 w-auto"
+              />
             </div>
           </div>
         </section>
@@ -225,8 +224,8 @@ export default function OFirmie() {
             <h2 className="ns-h2">Nagrody i wyróżnienia</h2>
             <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4 mt-10">
               {awards.map((a) => (
-                <li key={a.title} className="ns-card bg-[var(--ns-bg)] flex flex-col">
-                  <div className="h-40 flex items-center justify-center p-6 border-b border-[var(--ns-card-border)]">
+                <li key={a.title} className="ns-card bg-[var(--ns-bg)] flex flex-col text-center">
+                  <div className="h-40 flex items-center justify-center px-6 pt-6">
                     <Image
                       src={a.src}
                       alt={a.title}
