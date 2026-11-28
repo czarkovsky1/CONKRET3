@@ -115,7 +115,7 @@ export default function Home() {
                   className="ns-card group flex flex-col p-6 lg:p-8 xl:p-10 hover:border-[var(--ns-primary)] transition-colors"
                 >
                   <Icon size={40} strokeWidth={1.5} className="text-[var(--ns-primary)]" aria-hidden="true" />
-                  <h3 className="ns-title mt-8 lg:mt-10 group-hover:text-[var(--ns-primary)] transition-colors">
+                  <h3 className="ns-h3 mt-8 lg:mt-10 group-hover:text-[var(--ns-primary)] transition-colors">
                     {name}
                   </h3>
                   <p className="mt-3 text-[var(--ns-muted)]">{desc}</p>
@@ -160,7 +160,7 @@ export default function Home() {
               {pillars.map(({ Icon, title, desc }) => (
                 <div key={title} className="border-t border-[var(--ns-card-border)] pt-6">
                   <Icon size={32} strokeWidth={1.5} className="text-[var(--ns-primary)]" aria-hidden="true" />
-                  <h3 className="ns-title mt-5">{title}</h3>
+                  <h3 className="ns-h3 mt-5">{title}</h3>
                   <p className="mt-3 text-[var(--ns-muted)]">{desc}</p>
                 </div>
               ))}
@@ -205,7 +205,7 @@ export default function Home() {
             <div className="ns-block grid gap-10 lg:grid-cols-2 lg:gap-20 items-start">
               <div>
                 {/* Pull up by the half-leading so the cap line meets the top of the map */}
-                <h3 className="ns-h3 mb-6 lg:-mt-[0.1em]">Województwa, do których dostarczamy</h3>
+                <h3 className="ns-h3 mb-6 lg:-mt-[0.125em]">Województwa, do których dostarczamy</h3>
                 <CoverageRegions />
                 <Link href="/paliwa/proces-logistyczny" className="ns-btn ns-btn-secondary mt-10">
                   Jak realizujemy dostawy

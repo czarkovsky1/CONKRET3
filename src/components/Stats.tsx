@@ -18,7 +18,7 @@ export default function Stats() {
           {stats.map((s) => (
             <div key={s.label}>
               {/* headline-md scale +25%: 30px on a phone, 46px at 1440px */}
-              <p className="ns-h3 font-extrabold whitespace-nowrap text-[clamp(30px,24px+1.55vw,46px)]">
+              <p className="font-extrabold leading-[1.19] tracking-[0.009em] whitespace-nowrap text-[clamp(30px,24px+1.55vw,46px)]">
                 <CountUp value={s.value} prefix="+" suffix={s.suffix} />
               </p>
               <p className="mt-2 text-[var(--ns-muted)]">{s.label}</p>

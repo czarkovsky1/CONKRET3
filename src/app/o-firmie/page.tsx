@@ -119,7 +119,7 @@ export default function OFirmie() {
               {approach.map(({ Icon, title, text }) => (
                 <div key={title} className="border-t border-[var(--ns-card-border)] pt-6">
                   <Icon size={32} strokeWidth={1.5} className="text-[var(--ns-primary)]" aria-hidden="true" />
-                  <h3 className="ns-title mt-5">{title}</h3>
+                  <h3 className="ns-h3 mt-5">{title}</h3>
                   <p className="mt-3 text-[var(--ns-muted)]">{text}</p>
                 </div>
               ))}
@@ -156,7 +156,7 @@ export default function OFirmie() {
                 <ShieldCheck size={32} strokeWidth={1.5} className="text-[var(--ns-primary)]" aria-hidden="true" />
               </span>
               {/* Same title style as "Logistyka na poziomie koncernów" */}
-              <h3 className="ns-title">
+              <h3 className="ns-h3">
                 Autoryzowany Dystrybutor ORLEN&nbsp;S.A.
               </h3>
               <p className="mt-6 text-[var(--ns-muted)]">
@@ -183,7 +183,7 @@ export default function OFirmie() {
               {values.map(({ Icon, title, text }) => (
                 <div key={title} className="border-t border-[var(--ns-card-border)] pt-6">
                   <Icon size={32} strokeWidth={1.5} className="text-[var(--ns-primary)]" aria-hidden="true" />
-                  <h3 className="ns-title mt-5">{title}</h3>
+                  <h3 className="ns-h3 mt-5">{title}</h3>
                   <p className="mt-3 text-[var(--ns-muted)]">{text}</p>
                 </div>
               ))}
@@ -236,7 +236,7 @@ export default function OFirmie() {
                     />
                   </div>
                   <div className="p-6">
-                    <h3 className="ns-label-md leading-snug">{a.title}</h3>
+                    <h3 className="ns-h3">{a.title}</h3>
                     <p className="mt-2 text-[var(--ns-muted)]">{a.text}</p>
                   </div>
                 </li>
