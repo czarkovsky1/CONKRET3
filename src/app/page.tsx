@@ -205,7 +205,7 @@ export default function Home() {
             <div className="ns-block grid gap-10 lg:grid-cols-2 lg:gap-20 items-start">
               <div>
                 {/* Pull up by the half-leading so the cap line meets the top of the map */}
-                <h2 className="ns-h2 mb-6 lg:-mt-[0.11em]">Województwa, do których dostarczamy</h2>
+                <h3 className="ns-h3 mb-6 lg:-mt-[0.1em]">Województwa, do których dostarczamy</h3>
                 <CoverageRegions />
                 <Link href="/paliwa/proces-logistyczny" className="ns-btn ns-btn-secondary mt-10">
                   Jak realizujemy dostawy
