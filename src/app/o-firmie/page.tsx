@@ -6,6 +6,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Stats from "@/components/Stats";
 import ContactCta from "@/components/ContactCta";
+import PageHero from "@/components/PageHero";
 
 export const metadata: Metadata = {
   title: "O firmie – CONKRET",
@@ -63,22 +64,14 @@ export default function OFirmie() {
     <>
       <Header />
       <main>
-        {/* 1. Hero — shorter than the home page's, same photo treatment */}
-        <section className="relative flex items-end overflow-hidden bg-[var(--ns-ink)] h-[60svh] min-h-[440px] max-h-[620px]">
-          <Image
-            src="/o-firmie/hero-zima.jpg"
-            alt="Autocysterna CONKRET na zimowej drodze"
-            fill
-            priority
-            unoptimized
-            className="object-cover object-[75%_center] lg:object-[center_65%]"
-          />
-          <div className="absolute inset-0 ns-hero-shade" aria-hidden="true" />
-          <div className="ns-container relative pb-12 lg:pb-20 text-white">
-            <h1 className="ns-display max-w-[900px]">Od 35 lat napędzamy Twój biznes</h1>
-            <p className="mt-5 lg:mt-6 max-w-[640px]">Budujemy relacje oparte na zaufaniu i terminowości.</p>
-          </div>
-        </section>
+        {/* 1. Hero */}
+        <PageHero
+          src="/o-firmie/hero-zima.jpg"
+          alt="Autocysterna CONKRET na zimowej drodze"
+          title="Od 35 lat napędzamy Twój biznes"
+          text="Budujemy relacje oparte na zaufaniu i terminowości."
+          imageClassName="object-[75%_center] lg:object-[center_65%]"
+        />
 
         {/* 2. Why CONKRET — statement beside a photo, then how we work */}
         <section className="ns-section">

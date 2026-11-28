@@ -67,9 +67,10 @@
     }
   }
 
-  /* Type scale. Phone and 1440px values are measured; sizes in between run linearly. */
+  /* Type scale. Phone and 1440px values are measured; sizes in between run linearly.
+     The display size (every h1) is 10% under the design file's 37–84px, on request. */
   .ns-display {
-    font-size: clamp(37px, 19.5px + 4.48vw, 84px);
+    font-size: clamp(33.3px, 17.55px + 4.032vw, 75.6px);
     font-weight: 800;
     line-height: 1.05;
     letter-spacing: 0;

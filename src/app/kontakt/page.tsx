@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { Mail, Phone, Printer } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ContactForm from "@/components/ContactForm";
+import PageHero from "@/components/PageHero";
 
 export const metadata: Metadata = {
   title: "Kontakt – CONKRET",
@@ -48,24 +48,16 @@ export default function Kontakt() {
     <>
       <Header />
       <main>
-        {/* 1. Hero — same size and photo treatment as "O firmie" */}
-        <section className="relative flex items-end overflow-hidden bg-[var(--ns-ink)] h-[60svh] min-h-[440px] max-h-[620px]">
-          <Image
-            src="/kontakt/stacja-zima.jpg"
-            alt="Autocysterna CONKRET na stacji paliw zimą"
-            fill
-            priority
-            unoptimized
-            // Low focal point on desktop keeps the tanker clear of the title below it.
-            className="object-cover object-[55%_center] lg:object-[center_85%]"
-          />
-          <div className="absolute inset-0 ns-hero-shade" aria-hidden="true" />
-          <div className="ns-container relative pb-12 lg:pb-20 text-white">
-            {/* No width cap: one line on wide screens */}
-            <h1 className="ns-display">Zadzwoń lub napisz do nas</h1>
-            <p className="mt-5 lg:mt-6 max-w-[640px]">Wyślij wiadomość, a skontaktujemy się z Tobą.</p>
-          </div>
-        </section>
+        {/* 1. Hero — no width cap on the title: one line on wide screens.
+            Low focal point on desktop keeps both hands and the phone in the frame. */}
+        <PageHero
+          src="/kontakt/telefon-w-dloniach.jpg"
+          alt="Mężczyzna w białej koszuli wybiera numer na telefonie"
+          title="Zadzwoń lub napisz do nas"
+          text="Wyślij wiadomość, a skontaktujemy się z Tobą."
+          imageClassName="object-[75%_center] lg:object-[center_70%]"
+          titleClassName=""
+        />
 
         {/* 2. Question and direct contacts beside the form */}
         <section className="ns-section">

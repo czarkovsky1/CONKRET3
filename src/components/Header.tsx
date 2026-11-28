@@ -25,6 +25,7 @@ const activeDesktop =
 export default function Header() {
   const pathname = usePathname();
   const isActive = (href: string) => pathname === href || pathname.startsWith(href + "/");
+  const fuelActive = isActive("/paliwa");
   const [fuelOpen, setFuelOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -54,7 +55,7 @@ export default function Header() {
               type="button"
               aria-expanded={fuelOpen}
               onClick={() => setFuelOpen((o) => !o)}
-              className="flex items-center gap-1 hover:text-[var(--ns-primary)] transition-colors cursor-pointer"
+              className={`flex items-center gap-1 hover:text-[var(--ns-primary)] transition-colors cursor-pointer ${fuelActive ? activeDesktop : ""}`}
             >
               Paliwa
               <ChevronDown size={18} className={fuelOpen ? "rotate-180" : ""} />
@@ -67,7 +68,8 @@ export default function Header() {
                     <Link
                       key={l.href}
                       href={l.href}
-                      className="block px-5 py-3 hover:bg-[var(--ns-surface)] hover:text-[var(--ns-primary)] transition-colors"
+                      aria-current={isActive(l.href) ? "page" : undefined}
+                      className={`block px-5 py-3 hover:bg-[var(--ns-surface)] hover:text-[var(--ns-primary)] transition-colors ${isActive(l.href) ? "text-[var(--ns-primary)]" : ""}`}
                     >
                       {l.label}
                     </Link>
@@ -116,7 +118,12 @@ export default function Header() {
             </Link>
             <p className="pt-3 pb-1 ns-label-sm text-[var(--ns-muted)]">Paliwa</p>
             {fuelLinks.map((l) => (
-              <Link key={l.href} href={l.href} className="py-3 pl-4 border-b border-[var(--ns-outline)]">
+              <Link
+                key={l.href}
+                href={l.href}
+                aria-current={isActive(l.href) ? "page" : undefined}
+                className={`py-3 pl-4 border-b border-[var(--ns-outline)] ${isActive(l.href) ? "text-[var(--ns-primary)]" : ""}`}
+              >
                 {l.label}
               </Link>
             ))}
