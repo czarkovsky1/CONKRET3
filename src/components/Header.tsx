@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import Image from "next/image";
 import { ChevronDown, Menu, X } from "lucide-react";
 
@@ -17,7 +18,13 @@ const links = [
   { label: "Kontakt", href: "/kontakt" },
 ];
 
+// Current page in the accent colour, with a 2px accent line on the header's bottom edge (desktop).
+const activeDesktop =
+  "text-[var(--ns-primary)] relative after:absolute after:inset-x-0 after:-bottom-[28px] after:h-[2px] after:bg-[var(--ns-primary)]";
+
 export default function Header() {
+  const pathname = usePathname();
+  const isActive = (href: string) => pathname === href || pathname.startsWith(href + "/");
   const [fuelOpen, setFuelOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -29,7 +36,11 @@ export default function Header() {
         </Link>
 
         <nav className="hidden lg:flex items-center gap-10 text-[17px]" aria-label="Główna nawigacja">
-          <Link href={links[0].href} className="hover:text-[var(--ns-primary)] transition-colors">
+          <Link
+            href={links[0].href}
+            aria-current={isActive(links[0].href) ? "page" : undefined}
+            className={`hover:text-[var(--ns-primary)] transition-colors ${isActive(links[0].href) ? activeDesktop : ""}`}
+          >
             {links[0].label}
           </Link>
 
@@ -66,7 +77,12 @@ export default function Header() {
           </div>
 
           {links.slice(1).map((l) => (
-            <Link key={l.href} href={l.href} className="hover:text-[var(--ns-primary)] transition-colors">
+            <Link
+              key={l.href}
+              href={l.href}
+              aria-current={isActive(l.href) ? "page" : undefined}
+              className={`hover:text-[var(--ns-primary)] transition-colors ${isActive(l.href) ? activeDesktop : ""}`}
+            >
               {l.label}
             </Link>
           ))}
@@ -90,7 +106,11 @@ export default function Header() {
       {menuOpen && (
         <div className="lg:hidden border-t border-[var(--ns-outline)] bg-[var(--ns-bg)]">
           <nav className="ns-container py-4 flex flex-col" aria-label="Menu mobilne">
-            <Link href={links[0].href} className="py-3 border-b border-[var(--ns-outline)]">
+            <Link
+              href={links[0].href}
+              aria-current={isActive(links[0].href) ? "page" : undefined}
+              className={`py-3 border-b border-[var(--ns-outline)] ${isActive(links[0].href) ? "text-[var(--ns-primary)]" : ""}`}
+            >
               {links[0].label}
             </Link>
             <p className="pt-3 pb-1 ns-label-sm text-[var(--ns-muted)]">Paliwa</p>
@@ -100,7 +120,12 @@ export default function Header() {
               </Link>
             ))}
             {links.slice(1).map((l) => (
-              <Link key={l.href} href={l.href} className="py-3 border-b border-[var(--ns-outline)]">
+              <Link
+                key={l.href}
+                href={l.href}
+                aria-current={isActive(l.href) ? "page" : undefined}
+                className={`py-3 border-b border-[var(--ns-outline)] ${isActive(l.href) ? "text-[var(--ns-primary)]" : ""}`}
+              >
                 {l.label}
               </Link>
             ))}

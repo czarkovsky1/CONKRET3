@@ -15,7 +15,8 @@ import {
 } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import CountUp from "@/components/CountUp";
+import Stats from "@/components/Stats";
+import ContactCta from "@/components/ContactCta";
 import IndustriesStrip from "@/components/IndustriesStrip";
 import CoverageMapFlat, { CoverageRegions } from "@/components/CoverageMapFlat";
 
@@ -44,12 +45,6 @@ const pillars = [
     title: "35 lat pewności i stabilności",
     desc: "Rodzinna firma z wieloletnią tradycją. Znamy rynek i rozumiemy potrzeby naszych klientów.",
   },
-];
-
-const stats = [
-  { value: 35, suffix: " lat", label: "doświadczenia w branży paliwowej" },
-  { value: 3700, suffix: "", label: "stałych klientów" },
-  { value: 23, suffix: " tys.", label: "dostaw rocznie" },
 ];
 
 const solutions = [
@@ -99,9 +94,10 @@ export default function Home() {
         {/* 2. Offer — feature grid */}
         <section className="ns-section">
           <div className="ns-container">
-            <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10">
+            <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6 mb-10">
               <div className="max-w-[760px]">
-                <h2 className="ns-h2">Nasza oferta</h2>
+                {/* Pull up by the half-leading so the cap line meets the top of the button */}
+                <h2 className="ns-h2 lg:-mt-[0.11em]">Nasza oferta</h2>
                 <p className="mt-4 text-[var(--ns-muted)]">
                   Paliwa i usługi dla firm, gospodarstw rolnych, instytucji i klientów indywidualnych.
                 </p>
@@ -171,25 +167,8 @@ export default function Home() {
           </div>
         </section>
 
-        {/* 4. Numbers — count up from zero when they scroll into view; extra vertical room on purpose */}
-        <section className="py-20 lg:py-40">
-          <div className="ns-container">
-            <h2 className="ns-h2 mb-10">
-              <span className="text-[var(--ns-primary)]">CONKRET</span> w liczbach
-            </h2>
-            <div className="grid gap-8 lg:grid-cols-3 lg:gap-6">
-              {stats.map((s) => (
-                <div key={s.label}>
-                  {/* headline-md scale +25%: 30px on a phone, 46px at 1440px */}
-                  <p className="ns-h3 font-extrabold whitespace-nowrap text-[clamp(30px,24px+1.55vw,46px)]">
-                    <CountUp value={s.value} prefix="+" suffix={s.suffix} />
-                  </p>
-                  <p className="mt-2 text-[var(--ns-muted)]">{s.label}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+        {/* 4. Numbers */}
+        <Stats />
 
         {/* 5. Industries — endless strip */}
         <section className="ns-section pt-0 lg:pt-0">
@@ -271,28 +250,7 @@ export default function Home() {
         </section>
 
         {/* 8. Contact call to action */}
-        <section className="ns-section pt-0 lg:pt-0">
-          <div className="ns-container">
-            <div className="border-t border-[var(--ns-outline)] pt-10 lg:pt-20 flex flex-col lg:flex-row lg:items-start lg:justify-between gap-8">
-              <div className="max-w-[760px]">
-                {/* Pull up by the half-leading so the cap line meets the top of the buttons */}
-                <h2 className="ns-h2 lg:-mt-[0.11em]">Potrzebujesz paliwa? Porozmawiajmy.</h2>
-                <p className="mt-6 text-[var(--ns-muted)]">
-                  Przygotujemy ofertę dopasowaną do Twojej firmy, gospodarstwa lub domu.
-                </p>
-              </div>
-              {/* Stacked; both buttons stretch to the wider one's width */}
-              <div className="flex flex-col gap-4 sm:self-start lg:self-auto">
-                <Link href="/kontakt" className="ns-btn ns-btn-primary">
-                  Zapytaj o ofertę
-                </Link>
-                <a href="tel:+48605255644" className="ns-btn ns-btn-secondary">
-                  Zadzwoń: +48 605 255 644
-                </a>
-              </div>
-            </div>
-          </div>
-        </section>
+        <ContactCta />
       </main>
       <Footer />
     </>
