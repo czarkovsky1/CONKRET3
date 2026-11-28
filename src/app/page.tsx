@@ -65,10 +65,10 @@ export default function Home() {
         <section className="relative flex items-end overflow-hidden bg-black h-[calc(100svh-64px)] lg:h-[calc(100svh-80px)] min-h-[520px] max-h-[820px]">
           <Image
             src="/hero.jpg"
-            alt="Autocysterna CONKRET na zimowej drodze ekspresowej w słoneczny dzień"
+            alt="Autocysterna CONKRET na zimowej drodze w słoneczny dzień"
             fill
             priority
-            // Served as-is (1466px, 290 KB): skips the optimiser's recompression and its
+            // Served as-is (1536px, 380 KB): skips the optimiser's recompression and its
             // stalled-request problem seen earlier with this hero.
             unoptimized
             // The tanker sits right of centre; on narrow screens keep it in frame.
@@ -134,10 +134,10 @@ export default function Home() {
             <div className="grid gap-10 lg:grid-cols-2 lg:gap-20 items-start">
               <div className="relative aspect-[4/3]">
                 <Image
-                  src="/o-firmie/cysterna-zima.jpg"
-                  alt="Autocysterna CONKRET na zimowej drodze w słoneczny dzień"
+                  src="/zima-w-trasie.jpg"
+                  alt="Autocysterna CONKRET w trasie na zaśnieżonej drodze"
                   fill
-                  // Served as-is (1536px, 380 KB): the optimised 640px/q75 copy had to be
+                  // Served as-is (1536px): the optimised 640px/q75 copy had to be
                   // stretched to fill the 4:3 crop and looked soft.
                   unoptimized
                   className="object-cover"
